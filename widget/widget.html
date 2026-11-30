@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self'; img-src 'self' data:">
+<title>Semáforo — widget</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/widget/widget.css">
+</head>
+<body>
+<div id="raiz" class="raiz" aria-live="polite"></div>
+
+<template id="t-pilula">
+  <div class="pilula">
+    <span class="pilula__alca" title="Arrastar">
+      <svg aria-hidden="true" width="12" height="16" viewBox="0 0 12 16" fill="currentColor"><circle cx="3" cy="3" r="1.5"/><circle cx="9" cy="3" r="1.5"/><circle cx="3" cy="8" r="1.5"/><circle cx="9" cy="8" r="1.5"/><circle cx="3" cy="13" r="1.5"/><circle cx="9" cy="13" r="1.5"/></svg>
+    </span>
+    <button type="button" class="pilula__corpo" data-acao="abrir-fila">
+      <span class="pilula__ponto" data-campo="ponto"></span>
+      <span><b data-campo="titulo"></b>&nbsp;<span class="pilula__sub" data-campo="sub"></span></span>
+    </button>
+    <button type="button" class="pilula__expandir" data-acao="abrir-fila" aria-label="Expandir widget">
+      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+  </div>
+</template>
+
+<template id="t-alerta">
+  <div class="alerta" role="alertdialog" aria-labelledby="alerta-titulo">
+    <div class="alerta__faixa">
+      <span class="alerta__icone" data-campo="icone"></span>
+      <span class="alerta__rotulo" id="alerta-titulo" data-campo="rotulo"></span>
+      <span data-campo="quando"></span>
+      <button type="button" class="alerta__recolher" data-acao="recolher" aria-label="Recolher alerta">
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
+      </button>
+    </div>
+    <div class="alerta__corpo">
+      <div class="alerta__nota" data-campo="nota"></div>
+      <div class="alerta__motivo" data-campo="motivo"></div>
+      <div class="alerta__extra" data-campo="extra"></div>
+    </div>
+    <div class="alerta__acoes">
+      <button type="button" class="botao-sec" data-acao="abrir" data-campo="abrir"></button>
+      <button type="button" class="botao-pri" data-acao="responder" data-campo="responder"></button>
+    </div>
+    <div class="alerta__rodape" data-campo="rodape"></div>
+  </div>
+</template>
+
+<template id="t-fila">
+  <div class="fila">
+    <div class="fila__topo">
+      <span class="fila__titulo"><span class="pilula__ponto" data-campo="ponto"></span><b data-campo="titulo"></b></span>
+      <button type="button" class="pilula__expandir" data-acao="recolher" aria-label="Recolher widget">
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
+      </button>
+    </div>
+    <ol class="fila__lista" data-campo="lista"></ol>
+    <div class="fila__rodape">
+      <button type="button" class="fila__link" data-acao="painel">Abrir painel</button>
+      <span data-campo="perfil"></span>
+    </div>
+  </div>
+</template>
+
+<script src="/widget/widget.js"></script>
+</body>
+</html>

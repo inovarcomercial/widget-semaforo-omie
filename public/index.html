@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self'; img-src 'self' data:">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semáforo de Expedição — Registros de NF-e</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/painel.css">
+</head>
+<body>
+<header class="topo">
+  <div class="topo__conteudo">
+    <span class="marca">
+      <span class="marca__luzes" aria-hidden="true"><span class="luz luz--verde"></span><span class="luz luz--amarelo"></span><span class="luz luz--vermelho"></span></span>
+      Semáforo de Expedição
+      <span class="selo-simulacao" id="selo-simulacao" title="Dados de exemplo: não há ligação com o Omie" hidden>Simulação</span>
+    </span>
+    <nav class="nav" aria-label="Principal">
+      <a href="#registros" data-rota="registros">Registros de NF-e</a>
+      <a href="#regras" data-rota="regras">Regras</a>
+      <a href="#usuarios" data-rota="usuarios">Usuários</a>
+    </nav>
+    <span class="topo__status">
+      <span class="conexao" id="conexao"><span class="ponto" id="conexao-ponto"></span><span id="conexao-texto">Conectando…</span></span>
+      <span class="avatar" aria-hidden="true" id="avatar">SV</span>
+    </span>
+  </div>
+</header>
+
+<main class="pagina" id="view-registros">
+  <div class="cabecalho">
+    <div class="cabecalho__textos">
+      <h1>Registros de NF-e</h1>
+      <p>Todas as notas analisadas pelo semáforo, com status e quem respondeu cada alerta. Atualiza em tempo real.</p>
+    </div>
+    <button type="button" class="botao" id="exportar">Exportar CSV</button>
+  </div>
+
+  <section class="resumo" aria-label="Resumo do dia" id="resumo"></section>
+
+  <section class="filtros" aria-label="Filtros">
+    <label class="campo campo--busca">Buscar<input type="search" id="f-busca" placeholder="Nº da NF-e, cliente ou CNPJ"></label>
+    <label class="campo">Período<select id="f-periodo"><option value="hoje">Hoje</option><option value="ontem">Ontem</option><option value="7d">Últimos 7 dias</option><option value="mes">Este mês</option><option value="tudo">Tudo</option></select></label>
+    <label class="campo">Status<select id="f-status"><option value="">Todos</option><option value="verde">Verde</option><option value="atencao">Atenção</option><option value="urgente">Urgente</option></select></label>
+    <label class="campo">Resposta<select id="f-resposta"><option value="">Todas</option><option value="aguardando">Aguardando</option><option value="Conferido">Conferido</option><option value="Ciente">Ciente</option><option value="nao-exige">Não exige</option></select></label>
+    <label class="campo">CFOP<select id="f-cfop"><option value="">Todos</option><option>5.403</option><option>6.403</option><option>5.910</option><option>6.910</option><option>5.908</option><option>6.908</option></select></label>
+    <label class="campo">Origem<select id="f-origem"><option value="">Todas</option><option>WhatsApp</option><option>CRM Velis</option></select></label>
+  </section>
+
+  <div class="conteudo">
+    <section class="lista" aria-label="Lista de NF-e">
+      <div class="lista__rolagem">
+        <table class="tabela">
+          <thead><tr><th>Hora</th><th>NF-e</th><th>Cliente</th><th>UF</th><th>CFOP</th><th>Origem</th><th>Status</th><th>Resposta</th></tr></thead>
+          <tbody id="linhas"></tbody>
+        </table>
+      </div>
+      <div class="lista__rodape">
+        <span id="contagem"></span>
+        <span class="paginacao">
+          <button type="button" class="botao botao--pequeno" id="anterior">Anterior</button>
+          <button type="button" class="botao botao--pequeno" id="proxima">Próxima</button>
+        </span>
+      </div>
+    </section>
+
+    <aside class="detalhe" id="detalhe" aria-label="Detalhe da NF-e selecionada" tabindex="-1"></aside>
+  </div>
+</main>
+
+<main class="pagina" id="view-regras" hidden>
+  <div class="cabecalho">
+    <div class="cabecalho__textos">
+      <h1>Regras</h1>
+      <p>O sistema só notifica, não trava nenhuma ação. Se várias regras dispararem, vale o alerta mais grave (Urgente &gt; Atenção &gt; Verde).</p>
+    </div>
+  </div>
+  <section class="cartao">
+    <div class="lista__rolagem">
+      <table class="tabela tabela--regras">
+        <thead><tr><th>#</th><th>Cor</th><th>Regra</th><th>Critério</th><th>Limite</th></tr></thead>
+        <tbody id="regras"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<main class="pagina" id="view-usuarios" hidden>
+  <div class="cabecalho">
+    <div class="cabecalho__textos">
+      <h1>Usuários</h1>
+      <p>Quem recebe os alertas no widget e o que cada perfil faz com eles.</p>
+    </div>
+  </div>
+  <section class="papeis">
+    <div class="cartao cartao--papel"><h2>Faturamento</h2><p>Recebe Atenção e Urgente. Abre a NF-e no ERP e decide se corrige.</p></div>
+    <div class="cartao cartao--papel"><h2>Supervisor</h2><p>Recebe Atenção e Urgente. Acompanha quem marcou Conferido ou Ciente, e quando.</p></div>
+    <div class="cartao cartao--papel"><h2>Expedição</h2><p>Vê o status de cada carga para conferir antes da saída. Nenhuma carga é travada pelo sistema.</p></div>
+  </section>
+</main>
+
+<script src="/painel.js"></script>
+</body>
+</html>

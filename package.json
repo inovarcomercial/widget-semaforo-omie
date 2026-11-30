@@ -1,0 +1,55 @@
+{
+  "name": "widget-semaforo-omie",
+  "version": "0.1.0",
+  "description": "Semáforo de Expedição: valida pedidos/NF-e do Omie e avisa a equipe por um widget sempre visível e um painel web.",
+  "author": "Semáforo de Expedição",
+  "private": true,
+  "type": "commonjs",
+  "main": "electron/main.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "electron .",
+    "server": "node server/index.js",
+    "test": "node --test test/*.test.js",
+    "build": "npm test && electron-builder --win"
+  },
+  "build": {
+    "appId": "local.semaforo.expedicao",
+    "productName": "Semaforo de Expedicao",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**",
+      "server/**",
+      "public/**",
+      "widget/**",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Semáforo de Expedição",
+      "artifactName": "${productName}-${version}-instalador.${ext}"
+    },
+    "portable": {
+      "artifactName": "${productName}-${version}-portatil.${ext}"
+    }
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  }
+}
